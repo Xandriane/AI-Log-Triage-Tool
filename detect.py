@@ -27,9 +27,13 @@ MEANING = {
     "success_after_failures": "a login SUCCEEDED after 5+ failures from the same IP; possible account takeover", 
     "odd_hour": "successful login before 06:00 or from 22:00",
 }
-
 for a in alerts:
     a["meaning"] = MEANING[a["rule"]]
+
+# added severity for further runs beyond run 3
+SEVERITY = {"brute_force": "medium", "success_after_failures": "high", "odd_hour": "medium"}
+for a in alerts:
+    a["severity"] = SEVERITY[a["rule"]]
 
 json.dump(alerts, open("alerts.json", "w"), indent=2)
 print(len(alerts), "alerts")
