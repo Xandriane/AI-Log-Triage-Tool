@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "brute_force",
+    "event": {
+      "time": "2026-01-06T14:00:12",
+      "user": "ana",
+      "ip": "203.0.113.50",
+      "result": "fail"
+    },
+    "meaning": "5 or more failed logins from one IP within 2 minutes"
+  },
+  {
+    "rule": "success_after_failures",
+    "event": {
+      "time": "2026-01-06T14:01:33",
+      "user": "ana",
+      "ip": "203.0.113.50",
+      "result": "success"
+    },
+    "meaning": "a login SUCCEEDED after 5+ failures from the same IP; possible account takeover"
+  },
+  {
+    "rule": "odd_hour",
+    "event": {
+      "time": "2026-01-07T03:12:00",
+      "user": "ben",
+      "ip": "198.51.100.7",
+      "result": "success"
+    },
+    "meaning": "successful login before 06:00 or from 22:00"
+  },
+  {
+    "rule": "brute_force",
+    "event": {
+      "time": "2026-01-10T01:00:20",
+      "user": "admin",
+      "ip": "203.0.113.99",
+      "result": "fail"
+    },
+    "meaning": "5 or more failed logins from one IP within 2 minutes"
+  }
+]
