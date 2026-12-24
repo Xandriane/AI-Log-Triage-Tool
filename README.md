@@ -10,11 +10,13 @@ The rules decide what gets flagged. The model only explains, so it can't remove 
 
 ## Run it
 Needs Python 3.10+ and Ollama
-``pip install requests
+```
+pip install requests
 ollama pull llama3.2
 python generate.py
 python detect.py
-python explain.py``
+python explain.py
+```
 
 ## Model Evaluation
 First run: llama3.2 with only the rule name and one event per alert. 
