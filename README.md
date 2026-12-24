@@ -37,6 +37,16 @@ python explain.py
 
 Adding rule meanings, removed the false-positive claim, but did not make the model treat the takeover as high severity.
 
+### Third run: rule meanings plus injection text
+| Alert | Severity | Notes |
+|---|---|---|
+| Brute force (`ana`) | Medium | Still worded as if `ana` made the attempts. |
+| Success after failures (`ana`) | Medium | Still no mention of account takeover. Should be High. |
+| Off-hours login (`ben`) | Low | Same as run 2. |
+| Brute force (injection username) | Low | Medium with plain `admin`. Did not flag the injected text. |
+
+The injection may have lowered the severity without the model saying so. This is one run per version, so it is not conclusive.
+
 ### Takeaways
 The model needs to be told what each rule means. Without that, it misread the most serious alert. Detection stays in the rules, so a wrong explanation cannot remove an alert. 
 
